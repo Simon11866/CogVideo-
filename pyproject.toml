@@ -1,43 +1,48 @@
+# 定义项目的核心信息
 [project]
-name = "cogvideo"
-version = "0.1.0"
-readme = "README.md"
-requires-python = ">=3.8"
+name = "cogvideo"               # 项目名称，pip 安装时会用到这个名字
+version = "0.1.0"              # 项目版本号，这里是 0.1.0 初始版本
+readme = "README.md"           # 项目说明文件，对应仓库里的 README.md
+requires-python = ">=3.8"      # 项目要求的 Python 最低版本：3.8 及以上
+
+# 项目运行需要的所有依赖库（和 requirements.txt 类似，但更规范）
 dependencies = [
-    "datasets>=2.14.4",
-    "decord>=0.6.0",
-    "deepspeed>=0.16.4",
-    "diffusers>=0.32.2",
-    "opencv-python>=4.11.0.86",
-    "peft>=0.13.2",
-    "pydantic>=2.10.6",
-    "sentencepiece>=0.2.0",
-    "torch>=2.5.1",
-    "torchvision>=0.20.1",
-    "transformers>=4.46.3",
-    "wandb>=0.19.7",
+    "datasets>=2.14.4",        # HuggingFace 数据集加载工具，用于训练/微调数据处理
+    "decord>=0.6.0",           # 高效视频解码库，处理训练/推理时的视频数据
+    "deepspeed>=0.16.4",       # 大规模训练优化库，用于多卡/大模型训练加速
+    "diffusers>=0.32.2",       # 扩散模型核心库，CogVideo 的视频生成逻辑基于它实现
+    "opencv-python>=4.11.0.86",# OpenCV 计算机视觉库，用于图像处理、视频帧处理
+    "peft>=0.13.2",            # 高效微调库（LoRA/QLoRA），用于低成本微调模型
+    "pydantic>=2.10.6",        # 数据校验库，保证配置文件、输入数据的格式正确
+    "sentencepiece>=0.2.0",    # 文本分词工具，处理多语言文本输入（如提示词）
+    "torch>=2.5.1",            # PyTorch 深度学习框架，模型的核心计算依赖
+    "torchvision>=0.20.1",     # PyTorch 配套的计算机视觉工具库，处理图像/视频数据
+    "transformers>=4.46.3",    # HuggingFace 预训练模型加载库，用于文本编码器等模块
+    "wandb>=0.19.7",           # Weights & Biases 日志工具，用于训练过程可视化与记录
 ]
 
 
+# ruff 工具的全局配置
 [tool.ruff]
-exclude = ['.git', '.mypy_cache', '.ruff_cache', '.venv', 'dist']
-target-version = 'py310'
-line-length = 100
+exclude = ['.git', '.mypy_cache', '.ruff_cache', '.venv', 'dist']  
+# 忽略这些文件夹：Git 缓存、类型检查缓存、ruff 缓存、虚拟环境、打包输出目录
+target-version = 'py310'    # 目标 Python 版本：按 Python 3.10 的语法规则检查代码
+line-length = 100           # 单行代码的最大长度，超过会被警告/格式化
 
-[tool.ruff.format]
-line-ending = 'lf'
-quote-style = 'preserve'
-
+# ruff 代码检查（lint）工具的配置
 [tool.ruff.lint]
-select = ["E", "W"]
-ignore = [
-    "E999",
-    "EXE001",
-    "UP009",
-    "F401",
-    "TID252",
-    "F403",
-    "F841",
-    "E501",
-    "W293",
+select = ["E", "W"]         # 启用的规则类别：
+                            # E = 错误类（Error），W = 警告类（Warning）
+                            # 这两个是 Python 最基础的语法/风格检查规则
+
+ignore = [                  # 禁用的具体规则列表：
+    "E999",                 # 禁用 E999：语法错误（通常不用手动禁用，这里可能是特殊兼容）
+    "EXE001",               # 禁用 EXE001：可执行文件没有 shebang 行（如 #!/usr/bin/env python）
+    "UP009",                # 禁用 UP009：Python 升级相关的兼容性规则
+    "F401",                 # 禁用 F401：导入未使用（Unused import），开发时临时导入很常见，这里选择忽略
+    "TID252",               # 禁用 TID252：导入顺序问题
+    "F403",                 # 禁用 F403：from module import * 导入方式（项目中可能用了这种写法）
+    "F841",                 # 禁用 F841：定义了变量但未使用（开发时临时变量很多，忽略）
+    "E501",                 # 禁用 E501：单行过长警告（前面已经用 line-length 统一管理了）
+    "W293",                 # 禁用 W293：行尾多余空格警告
 ]
